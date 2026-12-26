@@ -7,6 +7,21 @@
 
 ---
 
+## 零、先决条件（先自我确认——没有的话 AI 要先带你补）
+
+| 先决条件 | 说明 | 没有怎么办 |
+|---|---|---|
+| **一台常开的 NAS 或 Linux 服务器** | 24h 开机、root/sudo、能 SSH；建议 ≥2核4G、≥10GB 磁盘 | 先准备（NAS：fnOS/群晖…，或云服务器/VPS） |
+| **Docker** | TgtoDrive、SnowLuma、AstrBot 都是容器 | 先装 Docker |
+| **TgtoDrive 已安装**（`walkingd/tgto123:latest`，容器名 TgtoDrive，端口 12366，网页登录 123 账号） | 本套件的 123 token 续期 / 123 离线全靠它 | **没装就先装 TgtoDrive**，装完再继续 |
+| Node.js ≥ 20、Python ≥ 3.10 | 跑 resource-library / watcher | 装 |
+| 网络（api.123278.com 直连；Telegram/TMDB 需代理） | — | 配代理 |
+| QQ 群、QQ 小号、QQ 官方机器人 | 监听 + 反馈用 | 见指南 2.3/2.4 |
+
+> 提示词里要明确让 AI 先问这些：**有没有一台常开的服务器/NAS？Docker 有没有？TgtoDrive 装没装？** 没有就让 AI 先教用户装。
+
+---
+
 ## 一、只做「QQ 群 123 云盘链接 → 自动转存」（推荐先做这个）
 
 **把下面整段复制给你的 AI：**
@@ -16,7 +31,7 @@
 仓库：https://github.com/bwdd-ui/TgtoDrive （分支 suite）
 先读 README.md 和 docs/123-云盘链接自动转存-接入指南.md，然后按指南做：
 
-1. 先检查本机环境：Docker 有没有？TgtoDrive 容器在不在？Node ≥20？Python ≥3.10？缺什么直接告诉我怎么装。
+1. 先检查先决条件：这台机器是不是一台常开的 NAS/服务器？有没有 Docker？TgtoDrive（walkingd/tgto123 容器，端口 12366）装了没有？Node ≥20？Python ≥3.10？——没有的不要假设，先告诉我需要什么、怎么装（尤其 TgtoDrive 没装要先装它）。
 2. 把需要我提供的凭据/信息列成清单，等我确认再继续，至少要问：
    - 我的 123 云盘【登录手机号 + 登录密码】（填进 TgtoDrive 网页「123 云盘 → 123 账号配置」，首次登录会发短信验证码，我来收）
    - 要监听的 QQ 群号（有 123 分享的群）和反馈群号
@@ -43,7 +58,7 @@
 请按 https://github.com/bwdd-ui/TgtoDrive 的 suite 分支（README.md + docs/转存规则.md）帮我部署完整版资源库套件：
 QQ 群 115/123 分享链接自动转存 + 不太灵站点磁力自动离线 + QQ 官方机器人图文反馈。
 
-1. 先读 README.md（一～六节）、docs/转存规则.md、docs/数据流与接口.md，给我一份准备清单；
+1. 先读 README.md（一～六节）、docs/转存规则.md、docs/数据流与接口.md，并先确认先决条件：有没有一台常开 NAS/服务器、Docker、TgtoDrive 是否已装（没装要先装）、Node ≥20 / Python ≥3.10、代理；再给我一份准备清单；
 2. 逐项问我（不要自己编）：115 Cookie（扫码）、115 目标目录 ID、QQ 官方机器人各角色 appId/appSecret/groupOpenid、
    QQ 群号、SnowLuma 登录小号 + OneBot token、TgtoDrive 管理员账号、0bt0 站点账号（site_account/site_secret/site_secret_key）、
    TMDB key、123 登录手机号+密码、TMDB/Telegram 代理地址；

@@ -56,12 +56,14 @@
 | `tgtodrive-qq-bridge/` | Python | 早期 QQ 中转桥（已被 monitor_115 取代，保留参考） | — |
 | `systemd/` | — | 5 个服务单元模板（路径用 `@INSTALL_DIR@` 占位） | — |
 
-## 三、环境要求
+## 三、环境要求（前置条件）
 
+- **一台常开的 NAS 或 Linux 服务器**（fnOS / 群晖 / 云服务器 / VPS 均可，root/sudo）
+- **Docker**（TgtoDrive、SnowLuma、AstrBot 都是容器）
+- **TgtoDrive 须先安装**（镜像 `walkingd/tgto123:latest`，容器名 `TgtoDrive`，端口 12366，网页里登录 123 账号）——没有就按 TgtoDrive 官方 README 先装
 - Linux（Debian / fnOS / 群晖均可），root
 - **Node.js ≥ 20**（`resource-library`、`tgtodrive-site-watcher` 的 OCR 脚本）
 - Python 3.10+（`requests`）
-- Docker（跑 TgtoDrive 容器；镜像 `walkingd/tgto123:latest`）
 - AstrBot（可选，跑 `monitor_115`；新版 QQ 个人号适配用 SnowLuma）
 
 ## 四、安装
