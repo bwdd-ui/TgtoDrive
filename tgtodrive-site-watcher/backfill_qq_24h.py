@@ -2,7 +2,7 @@
 """把最近 N 小时「不太灵」站点更新的资源，按 CF 群同样格式（图片卡片 + 磁力文字）补推到 QQ 群。
 
 用法:
-  python3 backfill_qq_24h.py [--hours 24] [--group 122311570] [--dry-run] [--limit N]
+  python3 backfill_qq_24h.py [--hours 24] [--group 100000003] [--dry-run] [--limit N]
 
 范围: 站点最近 N 小时列表按 CF 规则（每集选最佳种子）选出的「集」= 这段时间的「更新」全集。
 数据来源:
@@ -38,7 +38,7 @@ def ts_of(s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--hours", type=float, default=24)
-    ap.add_argument("--group", type=int, default=122311570)
+    ap.add_argument("--group", type=int, default=100000003)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()

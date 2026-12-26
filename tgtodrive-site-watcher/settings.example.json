@@ -1,6 +1,6 @@
 {
   "site_base": "https://www.0bt0.com",
-  "site_account": "121913429@qq.com",
+  "site_account": "owner@example.com",
   "site_secret": "<YOUR_TOKEN>",
   "site_secret_key": 90,
   "categories": [
@@ -48,9 +48,9 @@
   "qqchannel_post_script": "/vol1/@appshare/fn-deepseek-harness/resource-library/qqbot-deploy/scripts/qqchannel/post.sh",
   "qq_group_forward_enabled": true,
   "qq_group_forward_groups": [
-    122311570
+    100000003
   ],
-  "qq_forward_account": "153272457",
+  "qq_forward_account": "100000002",
   "snowluma_http": "http://127.0.0.1:3000",
   "onebot_token": "<YOUR_TOKEN>"
 }

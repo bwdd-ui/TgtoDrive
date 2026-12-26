@@ -1398,7 +1398,7 @@ class ResourceSearch(Star):
                 "no_reply": int(prog.get("no_reply", 0)), "errors": 0,
                 "start": start, "total": len(titles)}
         logger.info(f"[partner] 从第 {start}/{len(titles)} 部继续")
-        relay_gid = str(self.cfg.get("share_relay_group") or "548386167")
+        relay_gid = str(self.cfg.get("share_relay_group") or "100000004")
         every = max(1, int(self.cfg.get("partner_report_every", 5)))
         pending = []          # 本批新收录的片名
         last_report_at = time.time()
@@ -1621,7 +1621,7 @@ class ResourceSearch(Star):
 
     def _relay_share(self, text: str, src_gid: str, src_uid: str, names: list):
         """把带链接的原消息转发到汇总群，并附「已收录」说明；两条都不撤回"""
-        dest = str(self.cfg.get("share_relay_group") or "548386167")
+        dest = str(self.cfg.get("share_relay_group") or "100000004")
         try:
             # 原消息作为一个合并转发节点（保留链接原文）
             node = {"type": "node", "data": {
@@ -2313,8 +2313,8 @@ class ResourceSearch(Star):
     def _source_order(self, prefer=None, owner: bool = False) -> list:
         """源查询优先级：指定的源排第一，其余按默认 主源 → 本地库 → 七味。
 
-        磁力搜（bbd）与盘搜（pansou）限制：仅主人 121913429 且仅在群
-        548386167（测试群）。其他组合从顺序里剔除这两个源；
+        磁力搜（bbd）与盘搜（pansou）限制：仅主人 100000001 且仅在群
+        100000004（测试群）。其他组合从顺序里剔除这两个源；
         on_message 也已把非授权的 prefer 归 None（静默降级），这里双保险。
         """
         # 用户要求：求片只走不太灵（main），本地库/七味/磁力搜/盘搜全部禁用。
@@ -2762,7 +2762,7 @@ class ResourceSearch(Star):
         t = (raw or "").strip()
         # ---- 查账号 ----
         if re.match(r"^115\s*(账号|帐号)", t):
-            _owner = str(self.cfg.get("owner_qq") or "121913429")
+            _owner = str(self.cfg.get("owner_qq") or "100000001")
             if "全部" in t and qq == _owner:
                 allm = self._p115_all()
                 if not allm:
@@ -3095,7 +3095,7 @@ class ResourceSearch(Star):
             return {}
         if isinstance(d, list):
             # 旧格式（单用户列表）→ 归到主人名下
-            owner = str(self.cfg.get("owner_qq") or "121913429")
+            owner = str(self.cfg.get("owner_qq") or "100000001")
             return {owner: d} if d else {}
         return d if isinstance(d, dict) else {}
 
@@ -3103,13 +3103,13 @@ class ResourceSearch(Star):
         """取某个 QQ 的 115 账号列表；uid 为空返回主人自己的"""
         allm = self._p115_all()
         if not uid:
-            uid = str(self.cfg.get("owner_qq") or "121913429")
+            uid = str(self.cfg.get("owner_qq") or "100000001")
         return allm.get(str(uid)) or []
 
     def _p115_save_account(self, name: str, cookie: str, uid: str = "") -> bool:
         """保存某个 QQ 的 115 账号"""
         if not uid:
-            uid = str(self.cfg.get("owner_qq") or "121913429")
+            uid = str(self.cfg.get("owner_qq") or "100000001")
         uid = str(uid)
         allm = self._p115_all()
         accs = allm.get(uid) or []
@@ -6683,7 +6683,7 @@ class ResourceSearch(Star):
             prefer, text = self._parse_source(text)
         # 自身求片同样要密钥：不带密钥即使主人发的也不开 bbd/pansou
         _user_key, text = self._parse_bbd_key(text)
-        _bbd_ok = (str(gid) == "548386167"
+        _bbd_ok = (str(gid) == "100000004"
                    and prefer in ("bbd", "pansou")
                    and _user_key == (self.cfg.get("bbd_key") or ""))
         if prefer in ("bbd", "pansou") and not _bbd_ok:
@@ -6760,7 +6760,7 @@ class ResourceSearch(Star):
     async def on_message(self, event: AstrMessageEvent):
         try:
             self._maybe_reload_cfg()
-            # 用户要求（2026-12-22）：153272457 在群里不得发任何消息，仅 Cf 群(548386167)例外
+            # 用户要求（2026-12-22）：100000002 在群里不得发任何消息，仅 Cf 群(100000004)例外
             if not event.is_private_chat():
                 event.set_extra("no_humanize", True)
                 event.stop_event()
@@ -6774,7 +6774,7 @@ class ResourceSearch(Star):
             # 未 @ 的群消息一律静默（同时阻止 LLM 在群里闲聊）。
             _allow = self.cfg.get("search_allowed_users")
             if not isinstance(_allow, list) or not _allow:
-                _allow = ["121913429", str(self.cfg.get("owner_qq") or "121913429")]
+                _allow = ["100000001", str(self.cfg.get("owner_qq") or "100000001")]
             _allow_set = {str(x).strip() for x in _allow if str(x).strip()}
             _allow_help = uid in _allow_set or uid == self_id
             # 机器人自己发的消息：一律不动（用户要求 2026-12-05：
@@ -6831,7 +6831,7 @@ class ResourceSearch(Star):
             # 必须放在「含链接就忽略」之前：转存指令本身就带 115 分享链接。
             # 这里 raw 还没赋值，用 text 自己清一遍（曾因用 raw 导致 UnboundLocalError）。
             _t115 = _clean
-            _owner115 = str(self.cfg.get("owner_qq") or "121913429")
+            _owner115 = str(self.cfg.get("owner_qq") or "100000001")
             # 求片/推送停用开关（用户要求 2026-12-02：只专注 115 链接监控
             # 转发，该职责由 monitor_115 插件承担）。停用后本插件只保留
             # 115 网盘登录/转存指令，其余一切（求片/闲聊）静默拦截。
@@ -6942,14 +6942,14 @@ class ResourceSearch(Star):
             # 「求 本地库 片名」这类指定源：抽出来并从原文剔除，避免被当片名
             prefer_src, raw = self._parse_source(raw)
             # 磁力搜（bbd）/盘搜（pansou）四重门槛，缺一不可：
-            # ① 主人本人（owner_qq） ② 仅测试群 548386167
+            # ① 主人本人（owner_qq） ② 仅测试群 100000004
             # ③ 指令必须带源关键字（求 磁力 片名 / 求 网盘 片名）
             # ④ 指令必须带正确密钥（密钥XXXX）
             # ③④堵死闲聊误触发兜底路径：事故链是"搜看不太灵"闲聊 →
             # 误判求片 → 主源没有 → 兜底走到磁力搜 → 发出成人内容。
-            _owner_qq = str(self.cfg.get("owner_qq") or "121913429")
+            _owner_qq = str(self.cfg.get("owner_qq") or "100000001")
             _user_key, raw = self._parse_bbd_key(raw)
-            _bbd_allowed = (str(uid) == _owner_qq and str(gid) == "548386167"
+            _bbd_allowed = (str(uid) == _owner_qq and str(gid) == "100000004"
                             and prefer_src in ("bbd", "pansou")
                             and _user_key == (self.cfg.get("bbd_key") or ""))
             if prefer_src in ("bbd", "pansou") and not _bbd_allowed:

@@ -217,7 +217,7 @@ python3 tgtodrive-fastlink/fastlink_watcher.py --once
 | 115 转存：自动改名 | 仅「资源库转存」；**待归档禁止改名**（硬规则） | `lib115.js` → `RENAME_ON_SHARE` / `RENAME_ON_ARCHIVE` |
 | 123 转存：整包总大小上限 | **500 GB**（QQ 群 123 分享，超过直接跳过） | `lib123share.js` → `MAX_SHARE_BYTES` |
 | 每群每日主动消息上限 | 1000 条，命中后暂停至次日 0 点 | `botSenders.js` / `qqbot.js` 配额表 |
-| 不太灵磁力更新 → QQ 群 | 同步转发到 **122311570**（个人号 153272457，OneBot HTTP；**图片卡片 + 磁力文字，与 CF 群同格式**，每条一条消息，同一磁力只发一次） | `tgtodrive-site-watcher/settings.json` → `qq_group_forward_enabled` `qq_group_forward_groups` `snowluma_http` `onebot_token` |
+| 不太灵磁力更新 → QQ 群 | 同步转发到 **100000003**（个人号 100000002，OneBot HTTP；**图片卡片 + 磁力文字，与 CF 群同格式**，每条一条消息，同一磁力只发一次） | `tgtodrive-site-watcher/settings.json` → `qq_group_forward_enabled` `qq_group_forward_groups` `snowluma_http` `onebot_token` |
 | 中转发送节流 | 3.2 秒/条 | `monitor_115/config.json` → `relay_min_interval_sec` |
 
 ## 七点五、运行期调优（实测数据）

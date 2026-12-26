@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "target_group": "548386167",
+  "target_group": "100000004",
   "skip_self": true,
   "monitor_all_groups": true,
   "monitor_groups": [],
@@ -33,7 +33,7 @@
   "ask_after_reply_sec": 1,
   "ask_second_pass": true,
   "target_groups": [
-    "548386167"
+    "100000004"
   ],
   "exclude_groups": [
     "992067118",

@@ -134,7 +134,7 @@ function load() {
   cfg.askGroup = String(cfg.askGroup || ''); // 求片反馈目标群 openid（部署者在 qqbot.json 配置）
   /* openid → QQ 群号（个人号合并转发需要数字群号） */
   cfg.groupQq = cfg.groupQq || {
-    '677355EC83FB20C094663DB8F59E9363': 548386167,
+    '00000000000000000000000000000000': 100000004,
     'AEC988F2D3BAB663F3CF2C83FC110131': 1137590424
   };
   cfg.skipIso = cfg.skipIso !== false;         // 转存时剔除 ISO 原盘（默认开，false 关闭）
@@ -147,7 +147,7 @@ function load() {
   cfg.maxShareSize = Number(cfg.maxShareSize) || 1099511627776;   // 单个分享总大小上限，字节（默认 1TB，0=不限）
   cfg.autoRename = cfg.autoRename !== false;  // 转存后自动规范化命名（片名.年份[.SxxExx]），供 symedia 刮削，默认开
   cfg.stockDedup = cfg.stockDedup !== false;   // 存量去重：对比12月1日前115存量，已有集数跳过，默认开
-  cfg.dailySummary = Object.assign({ enabled: true, hour: 21, atQq: '153272457', lastDate: '', sendPrivate: true }, cfg.dailySummary || {});  // 每日转存汇总：默认每天21点私聊发主人，群内@兜底
+  cfg.dailySummary = Object.assign({ enabled: true, hour: 21, atQq: '100000002', lastDate: '', sendPrivate: true }, cfg.dailySummary || {});  // 每日转存汇总：默认每天21点私聊发主人，群内@兜底
   cfg.memberOpenids = cfg.memberOpenids || {};   // 群成员 openid 表（@ 用，QQ号无法直接@）
   cfg.ownerOpenid = String(cfg.ownerOpenid || '');   // 机器人主人私聊 openid（主人发一条私聊即可捕获）
   cfg.isoAdmins = Array.isArray(cfg.isoAdmins) ? cfg.isoAdmins.map(String).slice(0, 20) : [];   // 「要ISO」豁免白名单（openid），仅主人/白名单可用
@@ -957,7 +957,7 @@ async function pushToGroups(content, targetOverride) {
 }
 
 /* ---------------- NAS 中转入口（2026-12-19）----------------
- * 个人号(153272457)只负责监听群里的 115 链接 → 把消息文本缓存/转发到本服务；
+ * 个人号(100000002)只负责监听群里的 115 链接 → 把消息文本缓存/转发到本服务；
  * 本条通道由「官方机器人」把消息发到群里，并把同一份文本喂进转存流水线（按规则挑选转存）。
  * 这样个人号完全不再发消息，避免业务违规风控。 */
 async function sendTextToGroup(text, gid) {
@@ -1530,7 +1530,7 @@ async function maybeDailySummary() {
 
 /* ---------------- @求片：不太灵站点磁力 ----------------
  * 用户 @资源库小助手 + 片名 → 从不太灵站点获取磁力链接，被动回复（带 msg_id，不占主动消息额度）。
- * 不使用个人号 153272457 的合并转发，避免个人号发群消息。 */
+ * 不使用个人号 100000002 的合并转发，避免个人号发群消息。 */
 function askNorm(s) {
   return String(s || '').toLowerCase().replace(/[\s._\-—·,，:：;；!！?？'"“”()（）\[\]【】《》]+/g, '');
 }
@@ -1640,7 +1640,7 @@ async function onMessage(type, d) {
     || (!cfg.botOpenid && atBot);
 
   /* 记录群成员 member_openid（官方 API 的 @ 只能用 openid，不能用 QQ 号）。
-   * 让需要被 @ 的人（如 153272457）先在群里发一条消息，这里就会记下它的 openid，
+   * 让需要被 @ 的人（如 100000002）先在群里发一条消息，这里就会记下它的 openid，
    * 之后每日汇总即可用 <@openid> @ 到它。 */
   if (isGroup && d.author) {
     const mo = String(d.author.member_openid || '');

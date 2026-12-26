@@ -35,12 +35,12 @@ SEEN_PATH = "/AstrBot/data/plugins/monitor_115/seen.json"
 
 DEFAULTS = {
     "enabled": True,
-    "target_group": "548386167",
-    "target_groups": ["548386167", "122311570"],  # 多群转发（都发一份）
+    "target_group": "100000004",
+    "target_groups": ["100000004", "100000003"],  # 多群转发（都发一份）
     "skip_self": True,          # 不转发机器人自己发的链接（防自循环）
     "monitor_all_groups": False,
     "exclude_groups": [],            # 不监控的群（优先级最高）
-    "monitor_groups": ["122311570", "779169775", "943549097", "342692348"],
+    "monitor_groups": ["100000003", "779169775", "943549097", "342692348"],
     "max_len": 500,              # 原消息摘录上限
     "catchup_window_hours": 6,       # 补扫窗口（小时）
     "ask_bot_enabled": True,         # 自动 @ 资源机器人求片
@@ -69,7 +69,7 @@ DEFAULTS = {
     "asked_file": "/AstrBot/data/plugins/monitor_115/asked.json",
     "save_groups": [],               # 自动转存已停用（用户要求只转发）
     "save_dir": "115转存",           # 转存目标目录（不存在自动创建）
-    "save_qq": "121913429",          # 用哪个 QQ 绑定的 115 账号转存
+    "save_qq": "100000001",          # 用哪个 QQ 绑定的 115 账号转存
 }
 
 # 115 分享链接（网页/分享码），覆盖 115.com / 115cdn.com / anxia.com 等常用域
@@ -487,9 +487,9 @@ class Monitor115(Star):
                 rmod = _ilu.module_from_spec(rspec)
                 rspec.loader.exec_module(rmod)
                 rs = object.__new__(rmod.ResourceSearch)
-                rs.cfg = {"owner_qq": str(self.cfg.get("save_qq") or "121913429")}
+                rs.cfg = {"owner_qq": str(self.cfg.get("save_qq") or "100000001")}
                 self._rs_helper = rs
-            qq = str(self.cfg.get("save_qq") or "121913429")
+            qq = str(self.cfg.get("save_qq") or "100000001")
             dst = str(self.cfg.get("save_dir") or "115转存")
             for link_clean, key in codes:
                 if key in saved:
@@ -605,7 +605,7 @@ class Monitor115(Star):
                     segs = x.get("message") or []
                     types = [sg.get("type") for sg in segs]
                     uid = str((x.get("sender") or {}).get("user_id") or "")
-                    if uid == "153272457":
+                    if uid == "100000002":
                         continue
                     if "forward" in types:
                         fid = [sg.get("data", {}).get("id") for sg in segs
@@ -794,7 +794,7 @@ class Monitor115(Star):
             return False
 
     def _ask_send(self, name: str) -> bool:
-        """个人号已改为只读；求片消息不再由 153272457 发送。"""
+        """个人号已改为只读；求片消息不再由 100000002 发送。"""
         logger.warning("[monitor115] 个人号已禁用发群，跳过求片发送: %s", name)
         return False
 
@@ -1069,7 +1069,7 @@ class Monitor115(Star):
         except Exception as e:
             logger.error(f"[monitor115] 求片循环退出: {type(e).__name__}: {e}")
 
-    SELF_QQ = "153272457"
+    SELF_QQ = "100000002"
 
     def _self_id(self) -> str:
         """机器人自己的 QQ 号（避免硬编码）。
@@ -1206,7 +1206,7 @@ class Monitor115(Star):
         if not self.cfg.get("source_group_tag", True):
             return {}
         return {"type": "node", "data": {
-            "name": "来源", "uin": "153272457",
+            "name": "来源", "uin": "100000002",
             "content": [{"type": "text",
                          "data": {"text": f"来自QQ群 {gid}"}}]}}
 
@@ -1343,7 +1343,7 @@ class Monitor115(Star):
         ask_bot_qq = str(self.cfg.get("ask_bot_qq") or "")
         for x in (((h.get("data") or {}).get("messages")) or []):
             _u = str((x.get("sender") or {}).get("user_id") or "")
-            if _u in ("153272457", ask_bot_qq):
+            if _u in ("100000002", ask_bot_qq):
                 continue
             _t = int(x.get("time") or 0)
             if _t < since_ts - 60:
@@ -1364,7 +1364,7 @@ class Monitor115(Star):
             segs = x.get("message") or []
             types = [sg.get("type") for sg in segs]
             uid = str((x.get("sender") or {}).get("user_id") or "")
-            if uid == "153272457":
+            if uid == "100000002":
                 continue
             _mid = str(x.get("message_id") or "")
             _from_ask_bot = bool(ask_qq and uid == ask_qq
@@ -1569,6 +1569,6 @@ class Monitor115(Star):
                 self._pending.discard(k)
 
     def _send_group(self, gid: str, text: str) -> bool:
-        """个人号已改为只读，任何群消息都不再由 153272457 发出。"""
+        """个人号已改为只读，任何群消息都不再由 100000002 发出。"""
         logger.warning("[monitor115] 个人号已禁用发群，忽略发送: gid=%s text=%s", gid, str(text)[:80])
         return False

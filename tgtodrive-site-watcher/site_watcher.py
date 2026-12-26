@@ -56,7 +56,7 @@ def now_iso() -> str:
 
 
 def qq_group_send_image(settings: dict[str, Any], group_ids: list[int], image: bytes | None, text: str) -> bool:
-    """用 SnowLuma 个人号（OneBot HTTP，登录号 153272457）发「图片 + 磁力文字」图文消息到 QQ 群。
+    """用 SnowLuma 个人号（OneBot HTTP，登录号 100000002）发「图片 + 磁力文字」图文消息到 QQ 群。
     与 CF 群格式一致（同一张卡片图 + `🎬 标题\n1️⃣ 磁力`）；图片走 base64 段，一条消息一次请求。"""
     base = str(settings.get("snowluma_http") or "http://127.0.0.1:3000").rstrip("/")
     tok = str(settings.get("onebot_token") or "")
@@ -1077,7 +1077,7 @@ def cycle(settings: dict[str, Any], state: dict[str, Any], site: SiteClient, sub
     target_done: dict[str, dict[str, Any]] = state.setdefault("target_done", {})
     notified: dict[str, Any] = state.setdefault("notified", {})
     feedback_sent: dict[str, dict[str, Any]] = state.setdefault("feedback_sent", {})
-    # 磁力更新同步转发 QQ 群（个人号 153272457 → 122311570）：待发队列 + 已转发记录
+    # 磁力更新同步转发 QQ 群（个人号 100000002 → 100000003）：待发队列 + 已转发记录
     qq_fwd_enabled = bool(settings.get("qq_group_forward_enabled", False))
     qq_fwd_groups = [int(x) for x in (settings.get("qq_group_forward_groups") or []) if str(x).isdigit()]
     qq_forwarded: dict[str, Any] = state.setdefault("qq_forwarded", {})
@@ -1216,7 +1216,7 @@ def cycle(settings: dict[str, Any], state: dict[str, Any], site: SiteClient, sub
             return True
         card_text = f"🎬 {title}\n1️⃣ {link}"
         card = build_movie_card(settings, tmdb_data or {}, title, seed) if tmdb_data else None
-        # 同步转发 QQ 群（个人号 153272457）：同一张卡 + 同一段磁力文字，与 CF 群格式一致
+        # 同步转发 QQ 群（个人号 100000002）：同一张卡 + 同一段磁力文字，与 CF 群格式一致
         try:
             forward_qq_notify(rec, card, card_text)
         except Exception as exc:

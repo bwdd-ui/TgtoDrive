@@ -1,10 +1,10 @@
 {
   "group_ids": [
     "1137590424",
-    "548386167"
+    "100000004"
   ],
   "trigger_words": [],
-  "site_user": "121913429@qq.com",
+  "site_user": "owner@example.com",
   "site_password": "<YOUR_TOKEN>",
   "gateway_url": "http://host.docker.internal:7863/v1/chat/completions",
   "gateway_key": "<YOUR_TOKEN>",
@@ -25,7 +25,7 @@
   "no_mention_groups": [],
   "search_gap": 3,
   "private_search_users": [
-    "121913429"
+    "100000001"
   ],
   "push_groups": [],
   "push_interval_sec": 3600,
@@ -39,7 +39,7 @@
   "self_poll_enabled": false,
   "self_poll_sec": 15,
   "alert_enabled": false,
-  "alert_qq": "121913429",
+  "alert_qq": "100000001",
   "circuit_fails": 5,
   "circuit_sec": 300,
   "digest_enabled": false,
@@ -66,7 +66,7 @@
   "share_collect_enabled": false,
   "share_ai_enabled": false,
   "share_vision_enabled": false,
-  "share_relay_group": "548386167",
+  "share_relay_group": "100000004",
   "share_search_enabled": false,
   "partner_batch_enabled": true,
   "partner_full_run": false,
@@ -76,20 +76,20 @@
   "partner_report_every": 1,
   "private_delivery_enabled": false,
   "live_push_enabled": false,
-  "live_push_group": "122311570",
+  "live_push_group": "100000003",
   "live_poll_sec": 3600,
   "max_nodes_per_msg": 1000,
   "max_bytes_per_msg": 161792,
   "live_push_groups": [
-    "122311570",
+    "100000003",
     "932437984",
-    "548386167"
+    "100000004"
   ],
   "qw_warm_enabled": false,
   "qw_warm_minutes": 25,
   "search_ack_enabled": false,
   "local_merge_enabled": false,
-  "test_group": "548386167",
+  "test_group": "100000004",
   "bbd_key": "<YOUR_TOKEN>",
   "enabled_sources": [
     "qw"
@@ -101,10 +101,10 @@
   "down_timeout_sec": 8,
   "view_timeout_sec": 10,
   "search_allowed_users": [
-    "121913429",
-    "153272457"
+    "100000001",
+    "100000002"
   ],
-  "owner_qq": "121913429",
+  "owner_qq": "100000001",
   "request_gap_sec": 1.0,
   "waf_solve_delay_sec": 2,
   "site_proxy": "http://172.18.0.1:7897",
