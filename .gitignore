@@ -1,0 +1,64 @@
+# 依赖
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# 运行时产物
+*.log
+*.log.*
+state.json
+*.state.json
+*.tmp
+*.snapshot.db
+*.snapshot.db-shm
+*.snapshot.db-wal
+relay.log
+watcher.log
+
+# 数据库/索引（体积大且可重建）
+*.db
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 环境特定的大数据索引（可重建，不进仓库）
+resource-library/server-data/stock-fingerprints.json
+resource-library/server-data/115片级存量.json
+resource-library/server-data/本地增量存量.json
+resource-library/server-data/tmdb-cache.json
+resource-library/server-data/cards/
+resource-library/server-data/*.png
+
+# 容器部署的本地环境文件（含真实路径）
+.env
+resource-library/server-data/影库片名年份.json
+resource-library/server-data/影库目录树-*.txt
+resource-library/server-data/stock-fingerprints-legacy.json
+resource-library/server-data/115片级存量-legacy.json
+backfill_qq_state.json
+# ---- 敏感/运行时数据（公开仓库不含） ----
+resource-library/server-data/*.json
+!resource-library/server-data/.gitkeep
+tgtodrive-site-watcher/115_cookie.txt
+tgtodrive-site-watcher/123_token.json
+tgtodrive-site-watcher/123_web_token.json
+tgtodrive-site-watcher/site_token.json
+tgtodrive-site-watcher/settings.json
+tgtodrive-115-channel-watcher/settings.json
+tgtodrive-115-channel-watcher/state.json
+tgtodrive-fastlink/settings.json
+tgtodrive-qq-bridge/settings.json
+astrbot-plugins/monitor_115/config.json
+astrbot-plugins/monitor_115/seen.json
+astrbot-plugins/monitor_115/saved_115.json
+astrbot-plugins/monitor_115/asked.json
+astrbot-plugins/monitor_115/latency.json
+astrbot-plugins/monitor_115/retried.json
+astrbot-plugins/monitor_115/skipped.json
+astrbot-plugins/monitor_115/ask_names.txt
+astrbot-plugins/resource_search/config.json

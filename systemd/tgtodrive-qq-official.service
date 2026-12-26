@@ -1,0 +1,17 @@
+[Unit]
+Description=TgtoDrive 资源库服务 + 官方 QQ 机器人（HTTP :3211）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@INSTALL_DIR@/resource-library
+Environment=PORT=3211
+Environment=NODE_ENV=production
+ExecStart=@NODE_BIN@ @INSTALL_DIR@/resource-library/server.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[Unit]
+Description=TgtoDrive 站点磁力监控（0bt0 最新资源 → 123/115 离线）
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@INSTALL_DIR@/tgtodrive-site-watcher
+ExecStart=/usr/bin/python3 @INSTALL_DIR@/tgtodrive-site-watcher/site_watcher.py --loop
+Restart=always
+RestartSec=15
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

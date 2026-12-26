@@ -1,0 +1,136 @@
+# TgtoDrive 资源库套件 —— 容器编排
+#
+# 用法：
+#   1) 复制 .env.example 为 .env，按需改 SUITE_DIR / TGTODRIVE_DB_DIR
+#   2) docker compose build
+#   3) docker compose up -d
+#
+# 设计说明：
+# - 全部服务用 network_mode: host，与 TgtoDrive（同样 host 网络）保持一致，
+#   容器内 127.0.0.1:12366 / :3211 直接可达，配置无需改动任何地址。
+# - 代码目录整份绑定挂载到容器内**相同绝对路径**，所以 settings.json 里的
+#   /vol1/... 或 /opt/... 绝对路径原样可用。
+# - resource-library 与 site-watcher 需要调用宿主的 docker CLI（刷新 123 token、
+#   生成目录），因此挂载 docker.sock 与 /usr/bin/docker。
+
+name: tgtodrive-suite
+
+x-runtime: &runtime
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+  image: tgtodrive-suite:latest
+  network_mode: host
+  restart: unless-stopped
+  environment:
+    TZ: Asia/Shanghai
+    PYTHONUNBUFFERED: "1"
+
+services:
+  # ---------- 一次性：把镜像内的 Node 依赖同步到宿主编挂目录 ----------
+  # 代码整目录挂载会覆盖镜像内容，所以先补依赖；已存在的依赖不会覆盖。
+  init-deps:
+    <<: *runtime
+    container_name: tgtodrive-suite-init-deps
+    restart: "no"
+    working_dir: /
+    command:
+      - sh
+      - -c
+      - |
+        set -e
+        for svc in resource-library tgtodrive-site-watcher; do
+          src="/srv/app/$$svc/node_modules"
+          dst="${SUITE_DIR:-/opt/tgtodrive-suite}/$$svc"
+          if [ -d "$$src" ] && [ ! -d "$$dst/node_modules" ]; then
+            echo "复制依赖 $$svc ..."
+            cp -a "$$src" "$$dst/node_modules"
+          fi
+        done
+        echo "init-deps 完成"
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+
+  # ---------- 资源库服务 + 官方 QQ 机器人（:3211）----------
+  reslib:
+    <<: *runtime
+    container_name: tgtodrive-suite-reslib
+    working_dir: ${SUITE_DIR:-/opt/tgtodrive-suite}/resource-library
+    command: ["node", "server.js"]
+    environment:
+      TZ: Asia/Shanghai
+      NODE_ENV: production
+      PORT: "3211"
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+      # 刷新 123 云盘 token 时容器内执行 `docker exec TgtoDrive ...`
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker:ro
+    healthcheck:
+      # 用无鉴权的静态首页探测；/api/115/status 需要 X-Res-Token，未带会返回 403
+      test: ["CMD-SHELL", "curl -fsS -o /dev/null http://127.0.0.1:3211/ || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  # ---------- 站点磁力监控（0bt0 → 123/115 离线）----------
+  site-watcher:
+    <<: *runtime
+    container_name: tgtodrive-suite-site-watcher
+    working_dir: ${SUITE_DIR:-/opt/tgtodrive-suite}/tgtodrive-site-watcher
+    command: ["python3", "site_watcher.py", "--loop"]
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+      - ${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}:${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /usr/bin/docker:/usr/bin/docker:ro
+    depends_on:
+      init-deps:
+        condition: service_completed_successfully
+      reslib:
+        condition: service_started
+
+  # ---------- 115 Telegram 公开频道 watcher ----------
+  channel-watcher:
+    <<: *runtime
+    container_name: tgtodrive-suite-channel-watcher
+    working_dir: ${SUITE_DIR:-/opt/tgtodrive-suite}/tgtodrive-115-channel-watcher
+    command: ["python3", "watcher.py", "--loop"]
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+    depends_on:
+      init-deps:
+        condition: service_completed_successfully
+      reslib:
+        condition: service_started
+
+  # ---------- 123 秒传链接频道 watcher ----------
+  fastlink:
+    <<: *runtime
+    container_name: tgtodrive-suite-fastlink
+    working_dir: ${SUITE_DIR:-/opt/tgtodrive-suite}/tgtodrive-fastlink
+    command: ["python3", "fastlink_watcher.py", "--loop"]
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+      - ${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}:${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}
+    depends_on:
+      init-deps:
+        condition: service_completed_successfully
+      reslib:
+        condition: service_started
+
+  # ---------- 123 频道监控结果 → CF 群中转 ----------
+  relay-123:
+    <<: *runtime
+    container_name: tgtodrive-suite-relay-123
+    working_dir: ${SUITE_DIR:-/opt/tgtodrive-suite}/tgtodrive-123-relay
+    command: ["python3", "relay_123_to_cf.py", "--loop", "--interval", "60"]
+    volumes:
+      - ${SUITE_DIR:-/opt/tgtodrive-suite}:${SUITE_DIR:-/opt/tgtodrive-suite}
+      - ${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}:${TGTODRIVE_DB_DIR:-/vol1/1000/docker/tgtodrive/db}
+    depends_on:
+      init-deps:
+        condition: service_completed_successfully
+      reslib:
+        condition: service_started

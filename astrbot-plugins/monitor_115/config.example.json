@@ -1,0 +1,56 @@
+{
+  "enabled": true,
+  "target_group": "548386167",
+  "skip_self": true,
+  "monitor_all_groups": true,
+  "monitor_groups": [],
+  "max_len": 500,
+  "save_groups": [],
+  "ask_bot_enabled": false,
+  "ask_bot_group": "1065464208",
+  "ask_bot_qq": "18855799",
+  "ask_interval_sec": 15,
+  "ask_repeat": false,
+  "tmdb_token": "<YOUR_TOKEN>",
+  "tmdb_proxy": "http://172.18.0.1:7897",
+  "tmdb_countries": "CN|JP|KR|US|GB",
+  "tmdb_movie_days": 180,
+  "tmdb_tv_days": 90,
+  "tmdb_pages": 2,
+  "ask_reply_timeout": 0,
+  "ask_max_retries": 0,
+  "ask_prefix": "",
+  "ask_resume_at": "",
+  "ask_recall_sec": 100,
+  "skip_uids": [
+    "4019319873"
+  ],
+  "skip_text_patterns": [
+    "求片反馈"
+  ],
+  "ask_auto_expand": false,
+  "ask_reply_poll_sec": 2,
+  "ask_after_reply_sec": 1,
+  "ask_second_pass": true,
+  "target_groups": [
+    "548386167"
+  ],
+  "exclude_groups": [
+    "992067118",
+    "1131375487",
+    "1137590424"
+  ],
+  "relay_url": "http://host.docker.internal:3211/api/115/relay",
+  "relay_token": "<YOUR_TOKEN>",
+  "share_123_groups": [
+    "1093840548",
+    "1073718098",
+    "425086932",
+    "782619351",
+    "869787073"
+  ],
+  "relay_123_url": "http://host.docker.internal:3211/api/123/relay",
+  "catchup_window_hours_115": 24,
+  "catchup_window_hours_123": 48,
+  "relay_min_interval_sec": 3.2
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=TgtoDrive 123 频道监控结果 → CF 群中转
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@INSTALL_DIR@/tgtodrive-123-relay
+ExecStart=/usr/bin/python3 @INSTALL_DIR@/tgtodrive-123-relay/relay_123_to_cf.py --loop --interval 60
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

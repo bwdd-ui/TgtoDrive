@@ -1,0 +1,16 @@
+[Unit]
+Description=TgtoDrive 115 Telegram 公开频道 watcher（转发 CF + 走 115 转存规则）
+Wants=network-online.target
+After=network-online.target docker.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=@INSTALL_DIR@/tgtodrive-115-channel-watcher
+ExecStart=/usr/bin/python3 @INSTALL_DIR@/tgtodrive-115-channel-watcher/watcher.py --loop
+Restart=always
+RestartSec=10
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target

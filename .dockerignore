@@ -1,0 +1,28 @@
+# VCS / 依赖 / 运行时产物
+.git
+node_modules
+__pycache__
+*.pyc
+*.log
+*.log.*
+state.json
+*.snapshot.db*
+*.db
+*.sqlite3
+
+# ★ 配置与凭据不进镜像：容器运行时全部靠宿主挂载提供
+#   这样镜像可以安全分发，不会带走 115 Cookie / QQ AppSecret / relay_token
+resource-library/server-data/
+tgtodrive-site-watcher/settings.json
+tgtodrive-site-watcher/state.json
+tgtodrive-site-watcher/115_cookie.txt
+tgtodrive-site-watcher/site_token.json
+tgtodrive-site-watcher/123_token.json
+tgtodrive-site-watcher/123_web_token.json
+tgtodrive-fastlink/settings.json
+tgtodrive-fastlink/state.json
+tgtodrive-115-channel-watcher/settings.json
+tgtodrive-115-channel-watcher/state.json
+tgtodrive-123-relay/*.json
+astrbot-plugins/
+.env
