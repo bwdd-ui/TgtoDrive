@@ -6,6 +6,8 @@
 支持落地：**115 网盘**（分享转存 / 磁力离线）、**123 云盘**（分享转存 / 秒传 JSON / 磁力离线）。
 反馈出口：**QQ 官方机器人群**，按类别分流到不同机器人（123离线 / 123转存 / 115离线 / 115转存 / 主机器人）。
 
+> **专题指南**：[`docs/123-云盘链接自动转存-接入指南.md`](docs/123-云盘链接自动转存-接入指南.md) —— 只做「QQ 群 123 分享链接 → 123 云盘自动转存」的最小接入：架构、准备清单（123 凭据 / QQ 机器人 / 群号 / SnowLuma+AstrBot / TgtoDrive）、分步操作、字段速查、常见问题。
+
 ---
 
 ## 一、架构
@@ -253,7 +255,7 @@ tgtodrive-suite/
 ├── requirements.txt           Python 依赖
 ├── .env.example               环境变量样例
 ├── systemd/                   5 个服务模板
-├── docs/                      架构与排障补充
+├── docs/                      架构与排障补充（转存规则.md / 123-云盘链接自动转存-接入指南.md …）
 ├── resource-library/          Node 服务（server.js / qqbot.js / lib*.js / js / server-data）
 ├── astrbot-plugins/           monitor_115、resource_search
 ├── tgtodrive-site-watcher/    站点磁力监控
